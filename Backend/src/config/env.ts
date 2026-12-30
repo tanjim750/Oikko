@@ -9,8 +9,9 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().int().positive().default(5000),
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
-  MONGODB_DB: z.string().min(1).default("hatey-hat"),
-  CLIENT_URL: z.string().min(1, "CLIENT_URL is required"),
+  MONGODB_DB: z.string().min(1).default("oikko"),
+  FRONTEND_URL: z.string().optional(),
+  CLIENT_URL: z.string().optional(),
   AUTH_URL: z.string().optional(),
   JWKS_URL: z.string().optional(),
   JWT_ISSUER: z.string().optional(),
@@ -27,7 +28,8 @@ if (!parsed.success) {
 }
 
 const raw = parsed.data;
-const clientOrigins = raw.CLIENT_URL.split(",").map(stripSlash).filter(Boolean);
+const clientUrlRaw = raw.FRONTEND_URL || raw.CLIENT_URL || "http://localhost:3000";
+const clientOrigins = clientUrlRaw.split(",").map(stripSlash).filter(Boolean);
 const authUrl = stripSlash(raw.AUTH_URL || clientOrigins[0] || "");
 
 export const env = {
