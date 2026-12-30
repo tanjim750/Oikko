@@ -1,12 +1,4 @@
-import { connectDB } from "../src/db/client";
-import app from "../src/app";
+// Vercel serverless entry: every request is rewritten here (see vercel.json).
+import app from "../src/app.js";
 
-let isConnected = false;
-
-export default async function handler(req: unknown, res: unknown) {
-  if (!isConnected) {
-    await connectDB();
-    isConnected = true;
-  }
-  return (app as unknown as (req: unknown, res: unknown) => void)(req, res);
-}
+export default app;

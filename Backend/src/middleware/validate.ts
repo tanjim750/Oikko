@@ -1,14 +1,12 @@
-import { Request, Response, NextFunction } from "express";
-import { ZodSchema } from "zod";
+import type { RequestHandler } from "express";
+import type { ZodType } from "zod";
 
-export function validate(schema: ZodSchema) {
-  return (req: Request, res: Response, next: NextFunction): void => {
-    const parsed = schema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ error: parsed.error.flatten() });
-      return;
-    }
-    req.body = parsed.data;
+/** Validates and replaces `req.body` with the parsed result. Zod errors go to the central handler. */
+export const validateBody =
+  (schema: ZodType): RequestHandler =>
+  (req, _res, next) => {
+    const result = schema.safeParse(req.body ?? {});
+    if (!result.success) return next(result.error);
+    req.body = result.data;
     next();
   };
-}
