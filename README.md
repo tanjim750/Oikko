@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./Frontend/public/favicon.svg" width="64" height="64" alt="Oikko Logo" />
+
 # Oikko (ঐক্য)
 
 **Oikko, ekshathe poth chola.**  
