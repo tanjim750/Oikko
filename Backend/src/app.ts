@@ -62,7 +62,13 @@ app.use((req, res, next) => {
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || env.clientOrigins.includes(origin)) return callback(null, true);
+      if (
+        !origin ||
+        env.clientOrigins.includes(origin) ||
+        origin === "https://oikko-hub.vercel.app"
+      ) {
+        return callback(null, true);
+      }
       return callback(null, false);
     },
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
