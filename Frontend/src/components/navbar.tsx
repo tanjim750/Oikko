@@ -409,7 +409,18 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const user = session?.user;
+  const user = session?.user?.email === "admin@oikko.com" ? null : session?.user;
+
+  React.useEffect(() => {
+    if (!user || typeof window === "undefined") return;
+    const pendingRole = localStorage.getItem("pending_oikko_role");
+    if (pendingRole === "organizer" || pendingRole === "volunteer") {
+      localStorage.removeItem("pending_oikko_role");
+      import("@/lib/auth-client").then(({ authClient }) => {
+        authClient.updateUser({ role: pendingRole } as any).catch(() => {});
+      });
+    }
+  }, [user]);
 
   const handleLogout = async () => {
     try {
@@ -434,12 +445,21 @@ export function Navbar() {
     },
   ];
 
-  const userMenuItems = [
-    { href: "/events/create", label: "Create Event", icon: PlusCircle },
-    { href: "/events/manage", label: "Manage Events", icon: FolderKanban },
-    { href: "/events/joined", label: "Joined Events", icon: CheckCircle2 },
-    { href: "/profile", label: "Profile", icon: User },
-  ];
+  const userRole = (user as { role?: string } | null | undefined)?.role || "volunteer";
+
+  const userMenuItems =
+    userRole === "organizer"
+      ? [
+          { href: "/events/create", label: "Create Event", icon: PlusCircle },
+          { href: "/events/manage", label: "Manage Events", icon: FolderKanban },
+          { href: "/profile", label: "Profile", icon: User },
+        ]
+      : [
+          { href: "/events/joined", label: "Joined Events", icon: CheckCircle2 },
+          { href: "/profile", label: "Profile", icon: User },
+        ];
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <header className="sticky top-3 z-50 w-full px-4 sm:px-6 pointer-events-none transition-all duration-300">
@@ -597,7 +617,7 @@ export function Navbar() {
                             })}
 
                             {user.email?.toLowerCase().trim() ===
-                              "abirahnafshahriar@gmail.com" && (
+                              "" && (
                               <>
                                 <DropdownMenuSeparator className="bg-foreground/10 my-1" />
                                 <DropdownMenuItem
@@ -909,7 +929,7 @@ export function Navbar() {
                           })}
 
                           {user.email?.toLowerCase().trim() ===
-                            "abirahnafshahriar@gmail.com" && (
+                            "" && (
                             <Link
                               href="/admin"
                               onClick={() => setMobileOpen(false)}

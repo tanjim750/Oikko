@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GoogleIcon } from "@/components/icons/google-icon";
-import { BrandLogo } from "@/components/brand-logo";
 import { signIn, useSession } from "@/lib/auth-client";
 import { loginSchema, type LoginInput } from "@/lib/validators/auth.validator";
 
@@ -39,9 +38,9 @@ export default function LoginPage() {
     },
   });
 
-  // If already logged in, redirect away
+  // If already logged in as a regular user, redirect away
   React.useEffect(() => {
-    if (!sessionPending && session?.user) {
+    if (!sessionPending && session?.user && session.user.email !== "admin@oikko.com") {
       router.replace(redirectUrl);
     }
   }, [session, sessionPending, redirectUrl, router]);
@@ -106,6 +105,10 @@ export default function LoginPage() {
       toast.error("Please agree to the Terms of Service and Privacy Policy to continue.");
       return;
     }
+    if (data.email.toLowerCase().trim() === "admin@oikko.com") {
+      toast.error("Admin accounts must sign in through the Admin Panel.");
+      return;
+    }
     try {
       setIsLoading(true);
       const res = await signIn.email({
@@ -150,7 +153,6 @@ export default function LoginPage() {
     <div className="container mx-auto flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-8">
       <div className="w-full max-w-md space-y-6 animate-in fade-in-50 duration-300">
         <div className="flex flex-col items-center text-center space-y-2">
-          <BrandLogo showTagline />
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground pt-3">
             Welcome back.
           </h1>

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUp, Heart, MapPin } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import {
@@ -17,11 +18,14 @@ import {
 } from "@/components/ui/tooltip";
 
 export function Footer() {
+  const pathname = usePathname();
   const [currentYear, setCurrentYear] = React.useState(2026);
 
   React.useEffect(() => {
     setCurrentYear(new Date().getFullYear());
   }, []);
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <footer className="mt-auto pb-10 sm:pb-12 px-4 sm:px-6">

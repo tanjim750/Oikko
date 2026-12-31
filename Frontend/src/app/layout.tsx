@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Jost } from "next/font/google";
 
@@ -17,7 +18,7 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   title: {
-    default: "Oikko – Community-Driven Social Events Platform",
+    default: "Oikko | Community-Driven Social Events Platform",
     template: "%s | Oikko",
   },
   description:
@@ -112,9 +113,13 @@ export default function RootLayout({
             <CustomScrollbar />
             <InteractionProtection />
             <div className="relative z-10 flex min-h-screen flex-col">
-              <Navbar />
+              <Suspense fallback={null}>
+                <Navbar />
+              </Suspense>
               <main className="flex-1 flex flex-col">{children}</main>
-              <Footer />
+              <Suspense fallback={null}>
+                <Footer />
+              </Suspense>
             </div>
           </NotificationProvider>
         </ThemeProvider>
