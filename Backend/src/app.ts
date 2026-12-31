@@ -71,7 +71,7 @@ app.use(
 );
 
 // Custom high-limit parser for image uploads (up to 10MB)
-app.use("/api/upload", express.json({ limit: "10mb" }), uploadRouter);
+app.use(["/api/v1/upload", "/api/upload"], express.json({ limit: "10mb" }), uploadRouter);
 
 // Body parsing with 100kb limit for all other routes
 app.use(express.json({ limit: "100kb" }));
@@ -88,7 +88,7 @@ app.get("/", (_req, res) => {
 });
 
 // Health check with real database ping
-app.get("/api/health", async (_req, res) => {
+app.get(["/api/v1/health", "/api/health"], async (_req, res) => {
   let database: "up" | "down" = "down";
   try {
     const db = await getDb();
@@ -103,12 +103,12 @@ app.get("/api/health", async (_req, res) => {
   });
 });
 
-app.use("/api/events", eventsRouter);
-app.use("/api/joins", joinsRouter);
-app.use("/api/subscribers", subscribersRouter);
-app.use("/api/organizers", organizersRouter);
-app.use("/api/notifications", notificationsRouter);
-app.use("/api/admin", adminRouter);
+app.use(["/api/v1/events", "/api/events"], eventsRouter);
+app.use(["/api/v1/joins", "/api/joins"], joinsRouter);
+app.use(["/api/v1/subscribers", "/api/subscribers"], subscribersRouter);
+app.use(["/api/v1/organizers", "/api/organizers"], organizersRouter);
+app.use(["/api/v1/notifications", "/api/notifications"], notificationsRouter);
+app.use(["/api/v1/admin", "/api/admin"], adminRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

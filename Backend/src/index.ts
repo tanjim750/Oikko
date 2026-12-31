@@ -32,8 +32,20 @@ const reminderScanner = setInterval(async () => {
   }
 }, 60 * 1000);
 
+// Periodic health check every 5 minutes (keeps DB connection warm & logs status)
+const healthChecker = setInterval(async () => {
+  try {
+    const db = await getDb();
+    await db.command({ ping: 1 });
+    console.info("[HEALTH] OK - MongoDB ping succeeded");
+  } catch (err) {
+    console.error("[HEALTH] DEGRADED - MongoDB ping failed:", err);
+  }
+}, 5 * 60 * 1000);
+
 const shutdown = () => {
   clearInterval(reminderScanner);
+  clearInterval(healthChecker);
   stopBackupScheduler();
   server.close(async () => {
     await closeDb();

@@ -20,7 +20,7 @@ import {
 } from "../services/organizerStrike.service.js";
 import { performDatabaseBackup, getBackupStatus } from "../services/backupScheduler.js";
 
-export const ADMIN_EMAIL = "abirahnafshahriar@gmail.com";
+export const ADMIN_EMAIL = "admin@oikko.com";
 
 const router = Router();
 
@@ -105,7 +105,7 @@ router.get("/metrics", verifyJwt, requireAdmin, async (_req, res) => {
     auditColl.countDocuments({ action: "event_created" }),
     auditColl.find({}).sort({ timestamp: -1 }).limit(100).toArray(),
     subscribersColl.find({}).sort({ subscribedAt: -1, unsubscribedAt: -1, _id: -1 }).toArray(),
-    usersColl.find({}).sort({ createdAt: -1 }).toArray(),
+    usersColl.find({ email: { $ne: ADMIN_EMAIL } }).sort({ createdAt: -1 }).toArray(),
     accountsColl.find({}).toArray(),
     sessionsColl.find({ expiresAt: { $gt: now } }).toArray(),
   ]);

@@ -5,7 +5,7 @@ import { createUnbanNotification } from "./notificationService.js";
 import { logSecurityAudit } from "../utils/auditLogger.js";
 
 const ADMIN_EMAILS = [
-  "abirahnafshahriar@gmail.com",
+  "admin@oikko.com",
 ];
 
 export async function getOrganizerStatus(userEmail: string) {

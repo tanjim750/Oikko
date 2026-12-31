@@ -257,7 +257,7 @@ router.get("/{*id}/participants", verifyJwt, async (req, res) => {
   const user = req.user!;
   const userEmail = user.email.toLowerCase().trim();
   const isCreator = event.creatorEmail.toLowerCase().trim() === userEmail;
-  const isAdmin = user.role === "admin" || userEmail === "abirahnafshahriar@gmail.com";
+  const isAdmin = user.role === "admin" || userEmail === "admin@oikko.com";
 
   if (!isCreator && !isAdmin) {
     throw ApiError.forbidden("Only the event organizer has permission to view the volunteer roster.");
@@ -387,6 +387,9 @@ async function checkEventSchedulingConflict(
 /** POST /api/events – create. Creator identity comes from the verified JWT only. */
 router.post("/", writeLimiter, verifyJwt, validateBody(createEventSchema), async (req, res) => {
   const user = req.user!;
+  if (user.role === "volunteer") {
+    throw new ApiError(403, "Volunteers cannot organize events. Please register as an Organizer.");
+  }
   const body = req.body as CreateEventInput;
   const now = new Date();
   const clientIp = getClientIp(req);
@@ -488,7 +491,7 @@ async function findOwnedEvent(id: unknown, email: string, req?: any) {
   const event = await findEventByIdOrSlug(id);
   if (!event) throw ApiError.notFound("Event not found");
   const normalizedEmail = email.toLowerCase().trim();
-  const isAdmin = normalizedEmail === "abirahnafshahriar@gmail.com";
+  const isAdmin = normalizedEmail === "admin@oikko.com";
   if (event.creatorEmail.toLowerCase().trim() !== normalizedEmail && !isAdmin) {
     if (req) {
       await logSecurityAudit({

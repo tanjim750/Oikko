@@ -227,7 +227,7 @@ export async function createAppealNotificationForAdmin(params: {
   const db = await getDb();
   const notifsColl = db.collection<NotificationDoc>("notifications");
   const now = new Date();
-  const adminEmail = "abirahnafshahriar@gmail.com";
+  const adminEmail = "admin@oikko.com";
 
   await notifsColl.insertOne({
     userEmail: adminEmail,
