@@ -1,0 +1,556 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+:root {
+  /* Apple Monochrome Light Palette */
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-foreground: #1d1d1f;
+  --popover: rgba(255, 255, 255, 0.88);
+  --popover-foreground: #1d1d1f;
+  
+  /* Primary buttons: solid black in light mode */
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #f5f5f7;
+  --secondary-foreground: #1d1d1f;
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --accent: #1d1d1f;
+  --accent-foreground: #ffffff;
+  
+  --destructive: #d70015;
+  --destructive-foreground: #ffffff;
+  
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: #000000;
+  --radius: 1.25rem;
+
+  /* Custom Auto-Hiding Capsule Scrollbar (Light: refined charcoal pill) */
+  --scroll-thumb: rgba(0, 0, 0, 0.35);
+  --scroll-thumb-hover: rgba(0, 0, 0, 0.65);
+}
+
+.dark {
+  /* Apple Monochrome Dark Palette */
+  --background: #000000;
+  --foreground: #f5f5f7;
+  --card: rgba(28, 28, 30, 0.65);
+  --card-foreground: #f5f5f7;
+  --popover: rgba(28, 28, 30, 0.88);
+  --popover-foreground: #f5f5f7;
+  
+  /* Primary buttons: solid white in dark mode */
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  
+  --secondary: #1c1c1e;
+  --secondary-foreground: #f5f5f7;
+  --muted: #1c1c1e;
+  --muted-foreground: #a1a1a6;
+  --accent: #f5f5f7;
+  --accent-foreground: #000000;
+  
+  --destructive: #ff453a;
+  --destructive-foreground: #ffffff;
+  
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #ffffff;
+
+  /* Custom Auto-Hiding Capsule Scrollbar (Dark: luminous frosted white pill) */
+  --scroll-thumb: rgba(255, 255, 255, 0.42);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.75);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
+  --radius-full: 9999px;
+  --font-sans: var(--font-jost), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-jost), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+  -webkit-user-drag: none;
+}
+
+/* Image copy & drag protection */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* =========================================================================
+   Completely Disable Browser Default Scrollbars (Linux, Chrome, Brave, Firefox, Edge)
+   ========================================================================= */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* Allow page scrolling and keep sticky navbar visible when Radix dropdowns or Select menus are open */
+body[data-scroll-locked] {
+  overflow: visible !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+@media (forced-colors: active) {
+  html, * {
+    scrollbar-color: auto;
+  }
+}
+
+/* Hide default browser scrollbar buttons (arrows) universally */
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* =========================================================================
+   Strict No Native Scrollbar Utility
+   Suppresses native browser scrollbars (arrows, track, thumb) across all engines
+   ========================================================================= */
+.no-native-scrollbar,
+.no-scrollbar,
+.no-native-scrollbar.overflow-y-auto,
+[role="listbox"].no-native-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.no-native-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar,
+.no-native-scrollbar.overflow-y-auto::-webkit-scrollbar,
+[role="listbox"].no-native-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
+}
+
+.no-native-scrollbar::-webkit-scrollbar-button,
+.no-native-scrollbar::-webkit-scrollbar-thumb,
+.no-native-scrollbar::-webkit-scrollbar-track,
+.no-native-scrollbar::-webkit-scrollbar-corner,
+.no-native-scrollbar.overflow-y-auto::-webkit-scrollbar-button,
+.no-native-scrollbar.overflow-y-auto::-webkit-scrollbar-thumb,
+.no-native-scrollbar.overflow-y-auto::-webkit-scrollbar-track,
+.no-native-scrollbar.overflow-y-auto::-webkit-scrollbar-corner,
+[role="listbox"].no-native-scrollbar::-webkit-scrollbar-button,
+[role="listbox"].no-native-scrollbar::-webkit-scrollbar-thumb,
+[role="listbox"].no-native-scrollbar::-webkit-scrollbar-track,
+[role="listbox"].no-native-scrollbar::-webkit-scrollbar-corner,
+.no-scrollbar::-webkit-scrollbar-button,
+.no-scrollbar::-webkit-scrollbar-thumb,
+.no-scrollbar::-webkit-scrollbar-track,
+.no-scrollbar::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
+}
+
+/* =========================================================================
+   Custom Auto-Hiding Scrollbar (Inner Scroll Areas & Menus)
+   Eliminates all native grey arrows and bars; reveals custom pill on scroll & hover
+   ========================================================================= */
+textarea,
+select,
+[role="dialog"],
+.custom-scroll,
+[data-radix-scroll-area-viewport] {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.25s ease;
+}
+
+textarea:hover,
+textarea:focus-within,
+select:hover,
+[role="dialog"]:hover,
+.custom-scroll:hover,
+.custom-scroll[data-scrolling="true"],
+[data-radix-scroll-area-viewport]:hover {
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+/* WebKit custom scrollbar styling for inner areas */
+textarea::-webkit-scrollbar,
+select::-webkit-scrollbar,
+[role="dialog"]::-webkit-scrollbar,
+.custom-scroll::-webkit-scrollbar,
+[data-radix-scroll-area-viewport]::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+textarea::-webkit-scrollbar-track,
+select::-webkit-scrollbar-track,
+[role="dialog"]::-webkit-scrollbar-track,
+.custom-scroll::-webkit-scrollbar-track,
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+textarea::-webkit-scrollbar-thumb,
+select::-webkit-scrollbar-thumb,
+[role="dialog"]::-webkit-scrollbar-thumb,
+.custom-scroll::-webkit-scrollbar-thumb,
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+  transition: background-color 0.25s ease;
+}
+
+/* Active or hover: reveal custom scrollbar capsule */
+textarea:hover::-webkit-scrollbar-thumb,
+select:hover::-webkit-scrollbar-thumb,
+[role="dialog"]:hover::-webkit-scrollbar-thumb,
+.custom-scroll:hover::-webkit-scrollbar-thumb,
+.custom-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb,
+[data-radix-scroll-area-viewport]:hover::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+}
+
+textarea::-webkit-scrollbar-thumb:hover,
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+/* =========================================================================
+   Liquid Glass Utility Classes
+   ========================================================================= */
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 32px rgba(0, 0, 0, 0.06);
+  border-radius: 24px;
+}
+
+.dark .glass {
+  background: rgba(20, 20, 24, 0.76);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 36px rgba(0, 0, 0, 0.55);
+  border-radius: 24px;
+}
+
+/* Apple Liquid Glass Frosted Material (Dropdowns, Menus & Floating Popovers)
+   High legibility, zero bleed-through, rich specular highlights & deep blur */
+.glass-menu,
+.glass-dropdown {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(40px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(210%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 
+    0 24px 50px -10px rgba(0, 0, 0, 0.18),
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.98) !important;
+  border-radius: 20px;
+}
+
+.dark .glass-menu,
+.dark .glass-dropdown {
+  background: rgba(18, 18, 22, 0.95) !important;
+  backdrop-filter: blur(40px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 
+    0 28px 60px -8px rgba(0, 0, 0, 0.8),
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.2) !important;
+  border-radius: 20px;
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 40px rgba(0, 0, 0, 0.08);
+  border-radius: 28px;
+}
+
+.dark .glass-strong {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 40px rgba(0, 0, 0, 0.6);
+  border-radius: 28px;
+}
+
+.glass-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 16px 40px rgba(0, 0, 0, 0.09);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.dark .glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 16px 40px rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: #ffffff;
+  }
+  .dark .glass {
+    background: #1c1c1e;
+  }
+  .glass-strong {
+    background: #ffffff;
+  }
+  .dark .glass-strong {
+    background: #141416;
+  }
+}
+
+/* Respect user preferences */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-strong {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card, .glass-card:hover, * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    transform: none !important;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+/* =========================================================================
+   Indeterminate Loading Progress Bar Animation
+   ========================================================================= */
+@keyframes indeterminate-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate-slide 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* =========================================================================
+   Toast Notification Animations (Smooth Spring Enter & Float Exit)
+   ========================================================================= */
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  60% {
+    transform: translateY(2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    max-height: 56px;
+    margin-bottom: 0px;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.9);
+    max-height: 0px;
+    margin-bottom: -8px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+}
+
+.toast-enter-animation {
+  animation: toast-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-exit-animation {
+  animation: toast-exit 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =========================================================================
+   High-Resolution 2K/4K Image Upscaling & Anti-Blur Sharpness
+   ========================================================================= */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: bicubic;
+}
+
+/* =========================================================================
+   YouTube Like-Style Join Burst Animation
+   ========================================================================= */
+@keyframes yt-like-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.32) rotate(-6deg); }
+  65% { transform: scale(0.92) rotate(3deg); }
+  85% { transform: scale(1.06) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes yt-ring-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.95;
+    border-width: 4px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+@keyframes yt-particle-fly {
+  0% {
+    transform: translate(0, 0) scale(1.2);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes yt-float-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1.05);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(-50%, -36px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -48px) scale(0.85);
+  }
+}
+
+.animate-yt-pop {
+  animation: yt-like-pop 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-yt-ring {
+  animation: yt-ring-burst 0.75s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+.animate-yt-particle {
+  animation: yt-particle-fly 0.85s cubic-bezier(0.12, 0.8, 0.3, 1) forwards;
+}
+
+.animate-yt-float {
+  animation: yt-float-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
