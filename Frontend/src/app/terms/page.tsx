@@ -14,9 +14,9 @@ import {
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Terms of Service & Organizer Guidelines | Hatey Hat",
+  title: "Terms of Service & Organizer Guidelines | Oikko",
   description:
-    "Community rules, event cancellation policies, probation cooling-off terms, and organizer star rating guidelines for Hatey Hat Bangladesh.",
+    "Community rules, event cancellation policies, probation cooling-off terms, and organizer star rating guidelines for Oikko Bangladesh.",
 };
 
 export default function TermsPage() {
@@ -36,7 +36,7 @@ export default function TermsPage() {
       <div className="space-y-3 pb-6 border-b border-foreground/10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
           <ShieldCheck className="h-3.5 w-3.5" />
-          <span>Hatey Hat Platform Agreement</span>
+          <span>Oikko Platform Agreement</span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground">
           Terms of Service & Organizer Guidelines
@@ -60,7 +60,7 @@ export default function TermsPage() {
         </div>
         <div className="space-y-3 text-sm text-muted-foreground leading-relaxed pt-2">
           <p>
-            By registering an account or participating in initiatives on Hatey Hat, you agree to treat fellow volunteers, event organizers, and community beneficiaries with dignity, honesty, and respect. Hatey Hat is dedicated exclusively to grassroots social services—including disaster relief, environmental preservation, blood donation, medical camps, and education in Bangladesh.
+            By registering an account or participating in initiatives on Oikko, you agree to treat fellow volunteers, event organizers, and community beneficiaries with dignity, honesty, and respect. Oikko is dedicated exclusively to grassroots social services—including disaster relief, environmental preservation, blood donation, medical camps, and education in Bangladesh.
           </p>
           <p>
             Users must provide truthful identity and contact information. Phone numbers entered during event creation must be active Bangladeshi numbers (`+8801...`) to facilitate volunteer coordination and on-ground safety.
@@ -137,7 +137,7 @@ export default function TermsPage() {
 
         <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
           <p>
-            The Hatey Hat Trust Rating measures an organizer&apos;s commitment to completing published social drives on schedule.
+            The Oikko Trust Rating measures an organizer&apos;s commitment to completing published social drives on schedule.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">

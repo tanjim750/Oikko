@@ -451,7 +451,7 @@ export default function HomePage() {
           {/* Subtle Tagline Pill */}
           <div className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs sm:text-[13px] font-medium text-foreground/80 shadow-xs">
             <Sparkles className="h-3.5 w-3.5 opacity-60" />
-            <span>Hatey Hat, ekshathe poth chola</span>
+            <span>Oikko, ekshathe poth chola</span>
           </div>
 
           {/* Hero Headline (56-76px on desktop, weight 600, tight tracking) */}

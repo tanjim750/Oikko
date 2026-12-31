@@ -45,7 +45,7 @@ export function generateEventParticipantsPDF(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
   doc.setTextColor(255, 255, 255);
-  doc.text("HATEY HAT", margin, 12.5);
+  doc.text("Oikko", margin, 12.5);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
@@ -217,5 +217,5 @@ export function generateEventParticipantsPDF(
     .replace(/[^a-z0-9]/g, "-")
     .replace(/-+/g, "-")
     .slice(0, 35);
-  doc.save(`hatey-hat-volunteers-${cleanTitle}.pdf`);
+  doc.save(`oikko-volunteers-${cleanTitle}.pdf`);
 }

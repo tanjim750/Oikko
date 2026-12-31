@@ -1,5 +1,5 @@
 /**
- * Session Cache Manager for Hatey Hat
+ * Session Cache Manager for Oikko
  * Provides ultra-fast in-memory and sessionStorage caching for read-heavy API data
  * (events catalog, event details, community stats).
  * 

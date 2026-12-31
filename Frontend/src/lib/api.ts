@@ -7,13 +7,13 @@ export function getApiBase(): string {
   if (typeof window !== "undefined") {
     const host = window.location.hostname;
     if (host && host !== "localhost" && !host.includes("127.0.0.1")) {
-      return "https://hatey-hat-api.vercel.app";
+      return "https://oikko-api.vercel.app";
     }
     return "http://localhost:5000";
   }
 
   if (process.env.NODE_ENV === "production") {
-    return "https://hatey-hat-api.vercel.app";
+    return "https://oikko-api.vercel.app";
   }
 
   if (
@@ -27,7 +27,7 @@ export function getApiBase(): string {
   return "http://localhost:5000";
 }
 
-export const API_BASE = "https://hatey-hat-api.vercel.app";
+export const API_BASE = "https://oikko-api.vercel.app";
 
 export class ClientApiError extends Error {
   constructor(
@@ -163,7 +163,7 @@ export async function apiFetch<T>(
   } catch {
     throw new ClientApiError(
       0,
-      `Cannot connect to Hatey Hat API at ${apiBase}. Please ensure the server is running.`
+      `Cannot connect to Oikko API at ${apiBase}. Please ensure the server is running.`
     );
   }
 

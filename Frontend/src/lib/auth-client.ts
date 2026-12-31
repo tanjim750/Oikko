@@ -16,7 +16,7 @@ const getAuthBaseUrl = (): string => {
   ) {
     return process.env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, "");
   }
-  return "https://hatey-hat.vercel.app";
+  return "https://oikko.vercel.app";
 };
 
 export const authClient = createAuthClient({

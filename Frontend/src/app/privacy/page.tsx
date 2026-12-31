@@ -11,9 +11,9 @@ import {
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Privacy Policy | Hatey Hat",
+  title: "Privacy Policy | Oikko",
   description:
-    "How Hatey Hat protects volunteer personal data, organizer contact numbers, authentication security, and platform privacy across Bangladesh.",
+    "How Oikko protects volunteer personal data, organizer contact numbers, authentication security, and platform privacy across Bangladesh.",
 };
 
 export default function PrivacyPage() {
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         </h1>
         <p className="text-[15px] text-muted-foreground max-w-2xl leading-relaxed">
           We believe in honest, transparent social welfare. Learn how your account data,
-          contact numbers, and activity logs are kept secure on Hatey Hat.
+          contact numbers, and activity logs are kept secure on Oikko.
         </p>
       </div>
 

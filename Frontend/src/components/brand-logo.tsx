@@ -55,21 +55,21 @@ export function BrandLogo({
         "inline-flex items-center gap-2.5 select-none cursor-pointer",
         className
       )}
-      aria-label="Hatey Hat Home"
+      aria-label="Oikko Home"
     >
       <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground text-background shadow-xs shrink-0">
         <HeartHandshake className="h-5 w-5" />
       </div>
       <div className="flex flex-col">
         <span className="text-xl font-semibold tracking-[-0.03em] text-foreground leading-tight">
-          Hatey<span className="text-muted-foreground font-normal ml-0.5">Hat</span>
+          Oikko
         </span>
         {showTagline && (
           <span
             suppressHydrationWarning
             className="text-[11px] text-muted-foreground font-normal tracking-normal -mt-0.5"
           >
-            Hatey Hat, ekshathe poth chola
+            Oikko, ekshathe poth chola
           </span>
         )}
       </div>

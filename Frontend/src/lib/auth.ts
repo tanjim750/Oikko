@@ -6,7 +6,7 @@ import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI || "mongodb://localhost:27017";
 const client = new MongoClient(uri);
-const db = client.db(process.env.MONGODB_DB || "hatey-hat");
+const db = client.db(process.env.MONGODB_DB || "oikko");
 
 const isProd = process.env.NODE_ENV === "production";
 const secret = process.env.BETTER_AUTH_SECRET;
@@ -23,7 +23,7 @@ const trustedOrigins = isProd
         [
           appUrl.replace(/\/+$/, ""),
           process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
-          "https://hatey-hat.vercel.app",
+          "https://oikko.vercel.app",
         ].filter(Boolean)
       )
     )
@@ -31,7 +31,7 @@ const trustedOrigins = isProd
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
-  secret: secret || "development-secret-minimum-32-characters-hatey-hat-platform",
+  secret: secret || "development-secret-minimum-32-characters-oikko-platform",
   baseURL: appUrl,
   trustedOrigins,
   session: {

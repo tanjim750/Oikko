@@ -38,7 +38,7 @@ export default function Loading() {
 
         {/* Bengali Tagline */}
         <p className="text-[11px] text-muted-foreground font-normal tracking-normal mt-0.5">
-          Hate hat, ekshathe poth chola
+          Oikko, ekshathe poth chola
         </p>
 
         {/* Indeterminate Shimmer Progress Bar */}
@@ -50,7 +50,7 @@ export default function Loading() {
         </div>
       </div>
 
-      <span className="sr-only">Loading Hatey Hat content, please wait...</span>
+      <span className="sr-only">Loading Oikko content, please wait...</span>
     </div>
   );
 }

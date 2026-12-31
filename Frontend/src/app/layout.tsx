@@ -17,11 +17,11 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   title: {
-    default: "Hatey Hat – Community-Driven Social Events Platform",
-    template: "%s | Hatey Hat",
+    default: "Oikko – Community-Driven Social Events Platform",
+    template: "%s | Oikko",
   },
   description:
-    "Hatey Hat, ekshathe poth chola. The unified platform to organize, join, and support community social events and disaster relief across Bangladesh — from flood relief and emergency response to cleanups, tree plantations, blood donation, and winter relief events.",
+    "Oikko, ekshathe poth chola. The unified platform to organize, join, and support community social events and disaster relief across Bangladesh — from flood relief and emergency response to cleanups, tree plantations, blood donation, and winter relief events.",
   keywords: [
     "social service Bangladesh",
     "disaster relief platform",

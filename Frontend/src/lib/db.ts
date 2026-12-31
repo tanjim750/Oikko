@@ -1,7 +1,7 @@
 import { MongoClient, Db } from "mongodb";
 
 const uri = process.env.MONGODB_URI || "mongodb://localhost:27017";
-const dbName = process.env.MONGODB_DB || "hatey-hat";
+const dbName = process.env.MONGODB_DB || "oikko";
 
 declare global {
   var _mongoClientInstance: MongoClient | undefined;

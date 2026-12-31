@@ -111,7 +111,7 @@ export default function RegisterPage() {
         return;
       }
 
-      toast.success("Account created successfully! Welcome to Hatey Hat.");
+      toast.success("Account created successfully! Welcome to Oikko.");
       router.push(redirectUrl);
       router.refresh();
     } catch (err: any) {
@@ -336,7 +336,7 @@ export default function RegisterPage() {
                   {agreedToTerms && <Check className="h-3 w-3 stroke-[3]" />}
                 </div>
                 <label className="text-xs text-muted-foreground leading-snug cursor-pointer select-none">
-                  I agree to Hatey Hat&apos;s{" "}
+                  I agree to Oikko&apos;s{" "}
                   <Link
                     href="/terms"
                     target="_blank"

@@ -17,7 +17,11 @@ import {
 } from "@/components/ui/tooltip";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = React.useState(2026);
+
+  React.useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="mt-auto pb-10 sm:pb-12 px-4 sm:px-6">
@@ -27,7 +31,7 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <BrandLogo showTagline scrollToTop />
             <p className="text-[14px] text-muted-foreground leading-relaxed max-w-sm pt-1">
-              Hatey Hat connects communities across Bangladesh to organize,
+              Oikko connects communities across Bangladesh to organize,
               discover, and participate in grassroots relief, environment, and
               educational initiatives.
             </p>
@@ -42,7 +46,7 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       className="flex h-9 w-9 items-center justify-center rounded-full glass border border-border/60 text-foreground/80 hover:text-foreground hover:bg-foreground/10 hover:border-foreground/30 hover:scale-110 active:scale-95 transition-all shadow-xs"
-                      aria-label="Follow Hatey Hat on Facebook"
+                      aria-label="Follow Oikko on Facebook"
                     >
                       <FacebookIcon className="h-4 w-4" />
                     </a>
@@ -59,7 +63,7 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       className="flex h-9 w-9 items-center justify-center rounded-full glass border border-border/60 text-foreground/80 hover:text-foreground hover:bg-foreground/10 hover:border-foreground/30 hover:scale-110 active:scale-95 transition-all shadow-xs"
-                      aria-label="Follow Hatey Hat on Instagram"
+                      aria-label="Follow Oikko on Instagram"
                     >
                       <InstagramIcon className="h-4 w-4" />
                     </a>
@@ -76,7 +80,7 @@ export function Footer() {
                       target="_blank"
                       rel="noreferrer"
                       className="flex h-9 w-9 items-center justify-center rounded-full glass border border-border/60 text-foreground/80 hover:text-foreground hover:bg-foreground/10 hover:border-foreground/30 hover:scale-110 active:scale-95 transition-all shadow-xs"
-                      aria-label="Follow Hatey Hat on X (Twitter)"
+                      aria-label="Follow Oikko on X (Twitter)"
                     >
                       <XIcon className="h-3.5 w-3.5" />
                     </a>
@@ -172,7 +176,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-6 border-t border-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {currentYear} Hatey Hat. One community, One Bangladesh.</p>
+          <p>© {currentYear} Oikko. One community, One Bangladesh.</p>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -180,7 +184,7 @@ export function Footer() {
               className="flex items-center gap-1.5 font-medium text-foreground/80 cursor-pointer select-none"
               aria-label="Scroll back to top"
             >
-              <span>Hatey Hat, ekshathe poth chola</span>
+              <span>Oikko, ekshathe poth chola</span>
               <Heart className="h-3.5 w-3.5 text-foreground fill-foreground" />
             </button>
             <button
