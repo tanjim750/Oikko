@@ -8,6 +8,17 @@
 
 ---
 
+## Key Features
+
+- **Role-Based Access Control (RBAC):** Separate tailored workflows for **Volunteers** (discover & join events), **Organizers** (create & manage their own events), and **Admins** (platform moderation & security).
+- **1-Click Event Participation:** Volunteers can browse community initiatives across Bangladesh (blood donation, flood relief, cleanups, tree plantations) and join instantly.
+- **Optional SSLCommerz Donation Gateway:** Organizers can enable or disable donations per event; supporters can donate in BDT via bKash, Nagad, Cards, or Net Banking with transactions recorded in Neon PostgreSQL.
+- **Organizer Trust & Reliability Ratings:** Transparent organizer ratings and event history help volunteers choose verified community initiatives.
+- **Secure Authentication:** Email/Password and Google OAuth sign-in powered by Better Auth with PostgreSQL session persistence.
+- **Automated Security & Moderation:** Built-in IP firewall with timed block expiry, rate limiting, Helmet security headers, and strict CORS protection.
+
+---
+
 ## Tech Stack & Dependency Versions
 
 - **Frontend:** Next.js 16.5.3 (React 19, TypeScript, Tailwind CSS), Better Auth (`better-auth`), `lucide-react`, `sonner`
