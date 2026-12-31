@@ -239,6 +239,7 @@ export interface EventItem {
   creatorName: string;
   creatorPhone?: string;
   organization?: string;
+  allowDonation?: boolean;
   createdAt: string;
   updatedAt: string;
   participants?: number;

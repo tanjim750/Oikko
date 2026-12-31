@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from "@/lib/auth-client";
 import { ArrowUp, Heart, MapPin } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import {
@@ -19,6 +20,9 @@ import {
 
 export function Footer() {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const user = session?.user?.email === "admin@oikko.com" ? null : session?.user;
+  const userRole = (user as { role?: string } | null | undefined)?.role || "volunteer";
   const [currentYear, setCurrentYear] = React.useState(2026);
 
   React.useEffect(() => {
@@ -103,38 +107,46 @@ export function Footer() {
               Platform
             </h4>
             <ul className="space-y-2 text-[14px] text-muted-foreground">
-              <li>
-                <Link
-                  href="/events"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Upcoming Events
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/events/create"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Start an Initiative
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/events/joined"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Joined Activities
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/events/manage"
-                  className="hover:text-foreground transition-colors"
-                >
-                  Manage Events
-                </Link>
-              </li>
+              {userRole !== "organizer" && (
+                <>
+                  <li>
+                    <Link
+                      href="/events"
+                      className="hover:text-foreground transition-colors"
+                    >
+                      Upcoming Events
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/events/joined"
+                      className="hover:text-foreground transition-colors"
+                    >
+                      Joined Activities
+                    </Link>
+                  </li>
+                </>
+              )}
+              {userRole === "organizer" && (
+                <>
+                  <li>
+                    <Link
+                      href="/events/create"
+                      className="hover:text-foreground transition-colors"
+                    >
+                      Start an Initiative
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/events/manage"
+                      className="hover:text-foreground transition-colors"
+                    >
+                      Manage Events
+                    </Link>
+                  </li>
+                </>
+              )}
               <li>
                 <Link
                   href="/profile"

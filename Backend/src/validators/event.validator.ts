@@ -70,6 +70,7 @@ export const createEventSchema = z
           )
       ),
     eventDate: futureDate,
+    allowDonation: z.boolean().optional().default(false),
   })
   .strict();
 

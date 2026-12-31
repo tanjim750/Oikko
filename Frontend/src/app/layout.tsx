@@ -17,12 +17,37 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://oikko-hub.vercel.app"),
   title: {
     default: "Oikko | Community-Driven Social Events Platform",
     template: "%s | Oikko",
   },
   description:
     "Oikko, ekshathe poth chola. The unified platform to organize, join, and support community social events and disaster relief across Bangladesh — from flood relief and emergency response to cleanups, tree plantations, blood donation, and winter relief events.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Oikko",
+    title: "Oikko | Community-Driven Social Events Platform",
+    description:
+      "Oikko, ekshathe poth chola. Organize, join, and support community social events, disaster relief, blood donation, and cleanups across Bangladesh.",
+    images: [
+      {
+        url: "/apple-icon",
+        width: 1200,
+        height: 630,
+        alt: "Oikko — Community-Driven Social Events Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Oikko | Community-Driven Social Events Platform",
+    description:
+      "Oikko, ekshathe poth chola. Organize, join, and support community social events and disaster relief across Bangladesh.",
+    images: ["/apple-icon"],
+  },
   keywords: [
     "social service Bangladesh",
     "disaster relief platform",
@@ -109,20 +134,20 @@ export default function RootLayout({
           enableSystem={true}
           disableTransitionOnChange
         >
-          <NotificationProvider>
-            <CustomScrollbar />
-            <InteractionProtection />
-            <div className="relative z-10 flex min-h-screen flex-col">
-              <Suspense fallback={null}>
-                <Navbar />
-              </Suspense>
-              <main className="flex-1 flex flex-col">{children}</main>
-              <Suspense fallback={null}>
-                <Footer />
-              </Suspense>
-            </div>
-          </NotificationProvider>
-        </ThemeProvider>
+                      <NotificationProvider>
+              <CustomScrollbar />
+              <InteractionProtection />
+              <div className="relative z-10 flex min-h-screen flex-col">
+                <Suspense fallback={null}>
+                  <Navbar />
+                </Suspense>
+                <main className="flex-1 flex flex-col">{children}</main>
+                <Suspense fallback={null}>
+                  <Footer />
+                </Suspense>
+              </div>
+            </NotificationProvider>
+                  </ThemeProvider>
       </body>
     </html>
   );

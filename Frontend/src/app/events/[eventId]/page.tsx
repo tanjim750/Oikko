@@ -57,7 +57,7 @@ const getJoinStorageKey = (id: string, email?: string | null) =>
 export default function EventDetailsPage() {
   const params = useParams();
   const router = useRouter();
-  const rawId = params.id as string;
+  const rawId = (params.eventId || params.id) as string;
   const category = params.category as string | undefined;
   const title = params.title as string | undefined;
   const eventId = category && title && rawId ? `${category}/${title}/${rawId}` : rawId;
@@ -88,9 +88,9 @@ export default function EventDetailsPage() {
       const email = currentUserEmail;
       const isSaved =
         localStorage.getItem(`hatey_hat_joined_${eventId}`) === "true" ||
-        (event?._id ? localStorage.getItem(`hatey_hat_joined_${event._id}`) === "true" : false) ||
+        (event?._id ? localStorage.getItem(`hatey_hat_joined_${event?._id}`) === "true" : false) ||
         (email ? localStorage.getItem(getJoinStorageKey(eventId, email)) === "true" : false) ||
-        (email && event?._id ? localStorage.getItem(getJoinStorageKey(event._id, email)) === "true" : false);
+        (email && event?._id ? localStorage.getItem(getJoinStorageKey(event?._id, email)) === "true" : false);
       if (isSaved) {
         setHasJoined(true);
       }
@@ -110,7 +110,7 @@ export default function EventDetailsPage() {
       setError(null);
       // Fetch fresh participant count, details, and join status directly from API
       const res = await apiFetch<EventItem>(`/api/events/${eventId}`, {
-        auth: true,
+        auth: false,
         skipCache: true,
       });
       setEvent(res.data);
@@ -182,10 +182,10 @@ export default function EventDetailsPage() {
           if (typeof window !== "undefined") {
             localStorage.setItem(`hatey_hat_joined_${eventId}`, "true");
             if (targetId) localStorage.setItem(`hatey_hat_joined_${targetId}`, "true");
-            if (session.user.email) {
-              localStorage.setItem(getJoinStorageKey(eventId, session.user.email), "true");
+            if (session?.user?.email) {
+              localStorage.setItem(getJoinStorageKey(eventId, session?.user?.email), "true");
               if (targetId) {
-                localStorage.setItem(getJoinStorageKey(targetId, session.user.email), "true");
+                localStorage.setItem(getJoinStorageKey(targetId, session?.user?.email), "true");
               }
             }
           }
@@ -195,10 +195,10 @@ export default function EventDetailsPage() {
           if (typeof window !== "undefined") {
             localStorage.removeItem(`hatey_hat_joined_${eventId}`);
             if (targetId) localStorage.removeItem(`hatey_hat_joined_${targetId}`);
-            if (session.user.email) {
-              localStorage.removeItem(getJoinStorageKey(eventId, session.user.email));
+            if (session?.user?.email) {
+              localStorage.removeItem(getJoinStorageKey(eventId, session?.user?.email));
               if (targetId) {
-                localStorage.removeItem(getJoinStorageKey(targetId, session.user.email));
+                localStorage.removeItem(getJoinStorageKey(targetId, session?.user?.email));
               }
             }
           }
@@ -220,6 +220,40 @@ export default function EventDetailsPage() {
       checkJoinStatus(event);
     }
   }, [event, checkJoinStatus]);
+
+  const [isDonating, setIsDonating] = React.useState(false);
+  const [showDonateModal, setShowDonateModal] = React.useState(false);
+  const [donateAmount, setDonateAmount] = React.useState("100");
+
+  const handleDonate = async () => {
+    if (!session?.user) {
+      toast.error("Please sign in first to donate.");
+      router.push(`/login?redirect=${encodeURIComponent(`/events/${eventId}`)}`);
+      return;
+    }
+    const amount = Number(donateAmount);
+    if (!Number.isFinite(amount) || amount < 10) {
+      toast.error("Please enter a valid amount (minimum ৳10).");
+      return;
+    }
+    setIsDonating(true);
+    try {
+      const payRes = await apiFetch<{ url: string }>("/api/v1/payment/init", {
+        method: "POST",
+        auth: true,
+        body: JSON.stringify({ eventId: event?._id || eventId, amount }),
+      });
+      if (payRes.data?.url) {
+        window.location.href = payRes.data.url;
+        return;
+      }
+      toast.error("Could not initialize SSLCommerz payment.");
+    } catch (err: any) {
+      toast.error(err?.message || "Payment initialization failed");
+    } finally {
+      setIsDonating(false);
+    }
+  };
 
   const handleJoinEvent = async () => {
     // If not logged in, redirect to login with return path
@@ -243,7 +277,7 @@ export default function EventDetailsPage() {
 
     if (hasJoined || isJoining || isJoiningRef.current) return;
 
-    // 1. Instantaneous Optimistic UI Update (0ms delay - identical to YouTube Like)
+    // 1. Instantaneous Optimistic UI Update
     isJoiningRef.current = true;
     setIsJoining(true);
     setHasJoined(true);
@@ -254,16 +288,16 @@ export default function EventDetailsPage() {
     if (typeof window !== "undefined") {
       localStorage.setItem(`hatey_hat_joined_${eventId}`, "true");
       if (event?._id) {
-        localStorage.setItem(`hatey_hat_joined_${event._id}`, "true");
+        localStorage.setItem(`hatey_hat_joined_${event?._id}`, "true");
       }
-      if (session.user.email) {
+      if (session?.user?.email) {
         localStorage.setItem(
-          getJoinStorageKey(eventId, session.user.email),
+          getJoinStorageKey(eventId, session?.user?.email),
           "true"
         );
         if (event?._id) {
           localStorage.setItem(
-            getJoinStorageKey(event._id, session.user.email),
+            getJoinStorageKey(event?._id || "", session?.user?.email),
             "true"
           );
         }
@@ -313,9 +347,9 @@ export default function EventDetailsPage() {
         setHasJoined(false);
         if (typeof window !== "undefined") {
           localStorage.removeItem(`hatey_hat_joined_${eventId}`);
-          if (session.user.email) {
+          if (session?.user?.email) {
             localStorage.removeItem(
-              getJoinStorageKey(eventId, session.user.email)
+              getJoinStorageKey(eventId, session?.user?.email)
             );
           }
         }
@@ -679,6 +713,127 @@ export default function EventDetailsPage() {
                     )}
                   </Button>
                 )}
+                {event.allowDonation && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setShowDonateModal(true)}
+                    disabled={isDonating}
+                    className="order-first mr-2 rounded-full h-11 px-5 gap-2 font-medium border-emerald-500/40 text-emerald-500 hover:bg-emerald-500/10"
+                  >
+                    <span>Donate</span>
+                  </Button>
+                )}
+
+      {showDonateModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
+          onClick={() => !isDonating && setShowDonateModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl glass-strong border border-white/15 bg-background/85 p-6 space-y-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)] animate-[applePopIn_220ms_cubic-bezier(0.34,1.56,0.64,1)]"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-lg">
+                  ৳
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground leading-tight">
+                    Support This Initiative
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    100% goes toward this community event
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => !isDonating && setShowDonateModal(false)}
+                className="rounded-full p-1.5 text-muted-foreground hover:text-foreground hover:bg-foreground/10 transition"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <label className="block text-xs font-medium text-muted-foreground">
+                Donation Amount (BDT)
+              </label>
+              <div className="relative flex items-center">
+                <span className="absolute left-4 text-lg font-semibold text-emerald-400 select-none">
+                  ৳
+                </span>
+                <input
+                  type="number"
+                  min={10}
+                  value={donateAmount}
+                  onChange={(e) => setDonateAmount(e.target.value)}
+                  placeholder="500"
+                  className="w-full rounded-2xl border border-foreground/15 bg-foreground/[0.04] pl-9 pr-4 py-3 text-lg font-semibold text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-4 gap-2">
+                {["100", "500", "1000", "2000"].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setDonateAmount(preset)}
+                    className={`py-2 rounded-xl text-xs font-semibold border transition ${
+                      donateAmount === preset
+                        ? "bg-emerald-500 text-black border-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                        : "border-foreground/10 bg-foreground/[0.03] text-muted-foreground hover:text-foreground hover:border-foreground/25"
+                    }`}
+                  >
+                    ৳{Number(preset).toLocaleString()}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-foreground/10 bg-foreground/[0.03] px-3.5 py-2.5 flex items-center justify-between text-[11px] text-muted-foreground">
+              <span>bKash • Nagad • Cards • Net Banking</span>
+              <span className="inline-flex items-center rounded-md bg-white/95 px-2 py-0.5 shadow-sm">
+                <img
+                  src="https://securepay.sslcommerz.com/public/image/sslcommerz.png"
+                  alt="SSLCommerz"
+                  className="h-4 w-auto object-contain"
+                />
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setShowDonateModal(false)}
+                disabled={isDonating}
+                className="flex-1 rounded-full h-11 border border-foreground/10 hover:bg-foreground/5"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                onClick={handleDonate}
+                disabled={isDonating}
+                className="flex-[2] rounded-full h-11 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold shadow-[0_8px_24px_rgba(16,185,129,0.28)] transition disabled:opacity-90"
+              >
+                {isDonating ? (
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" />
+                    <span className="animate-pulse">Connecting to SSLCommerz...</span>
+                  </span>
+                ) : (
+                  `Proceed to Pay ৳${Number(donateAmount || 0).toLocaleString()}`
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
               </div>
             )}
           </div>

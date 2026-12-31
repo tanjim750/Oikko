@@ -60,7 +60,7 @@ export default function RegisterPage() {
 
   // If already logged in, redirect away
   React.useEffect(() => {
-    if (!sessionPending && session?.user) {
+    if (!sessionPending && session?.user && session.user.email !== "admin@oikko.com") {
       router.replace(redirectUrl);
     }
   }, [session, sessionPending, redirectUrl, router]);
@@ -146,7 +146,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="container mx-auto flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 py-8">
+    <div className="container mx-auto flex min-h-[calc(100vh-10rem)] items-center justify-center px-4 pt-20 pb-12">
       <div className="w-full max-w-md space-y-6 animate-in fade-in-50 duration-300">
         <div className="flex flex-col items-center text-center space-y-2">
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground pt-3">
@@ -165,30 +165,39 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="relative grid grid-cols-2 p-1 rounded-2xl bg-foreground/5 border border-foreground/10">
+            <div
+              className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl bg-foreground shadow-sm transition-transform duration-300 ease-out ${
+                role === "organizer" ? "translate-x-full" : "translate-x-0"
+              }`}
+            />
             <button
               type="button"
               onClick={() => setRole("volunteer")}
-              className={`rounded-xl border p-3 text-left transition-all ${
+              className={`relative z-10 rounded-xl px-3 py-2.5 text-center transition-colors duration-300 cursor-pointer ${
                 role === "volunteer"
-                  ? "border-foreground bg-foreground/10"
-                  : "border-foreground/10 hover:bg-foreground/5"
+                  ? "text-background"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <div className="text-xs font-semibold text-foreground">Volunteer</div>
-              <div className="text-[11px] text-muted-foreground">Join &amp; support events</div>
+              <div className="text-xs font-semibold">Volunteer</div>
+              <div className={`text-[10px] mt-0.5 transition-colors duration-300 ${role === "volunteer" ? "text-background/75" : "text-muted-foreground"}`}>
+                Join &amp; support events
+              </div>
             </button>
             <button
               type="button"
               onClick={() => setRole("organizer")}
-              className={`rounded-xl border p-3 text-left transition-all ${
+              className={`relative z-10 rounded-xl px-3 py-2.5 text-center transition-colors duration-300 cursor-pointer ${
                 role === "organizer"
-                  ? "border-foreground bg-foreground/10"
-                  : "border-foreground/10 hover:bg-foreground/5"
+                  ? "text-background"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <div className="text-xs font-semibold text-foreground">Organizer</div>
-              <div className="text-[11px] text-muted-foreground">Create &amp; manage events</div>
+              <div className="text-xs font-semibold">Organizer</div>
+              <div className={`text-[10px] mt-0.5 transition-colors duration-300 ${role === "organizer" ? "text-background/75" : "text-muted-foreground"}`}>
+                Create &amp; manage events
+              </div>
             </button>
           </div>
 

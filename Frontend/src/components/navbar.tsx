@@ -437,15 +437,18 @@ export function Navbar() {
     }
   };
 
-  const navLinks = [
-    {
-      href: "/events",
-      label: "Upcoming Events",
-      icon: CalendarDays,
-    },
-  ];
-
   const userRole = (user as { role?: string } | null | undefined)?.role || "volunteer";
+
+  const navLinks =
+    userRole === "organizer"
+      ? []
+      : [
+          {
+            href: "/events",
+            label: "Upcoming Events",
+            icon: CalendarDays,
+          },
+        ];
 
   const userMenuItems =
     userRole === "organizer"
@@ -637,6 +640,8 @@ export function Navbar() {
                             )}
 
                             <DropdownMenuSeparator className="bg-foreground/10 my-1" />
+                            
+
                             <DropdownMenuItem
                               onClick={handleLogout}
                               className="rounded-xl px-2.5 py-2 text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer flex items-center gap-2.5 text-sm"
@@ -679,18 +684,6 @@ export function Navbar() {
                     )}
                   </div>
 
-                  {/* Direct Logout Button */}
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleLogout}
-                    className="gap-1.5 text-xs h-8 px-3 rounded-full transition-colors hover:text-red-500 hover:border-red-500/40 hover:bg-red-500/10 group"
-                  >
-                    <LogOut className="h-3.5 w-3.5 transition-colors group-hover:text-red-500" />
-                    <span className="transition-colors group-hover:text-red-500">
-                      Logout
-                    </span>
-                  </Button>
                 </div>
             ) : pathname === "/admin" ? (
               /* On Admin Page: Sign In button in navbar is disabled when unauthenticated */

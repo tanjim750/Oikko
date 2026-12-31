@@ -561,7 +561,7 @@ export default function AdminPage() {
               {user.email}
             </p>
             <p className="text-xs text-muted-foreground pt-1 leading-relaxed">
-              This account does not have platform administrative privileges. Your regular user session is safe and active. To access this panel, sign in with the authorized Google administrator account.
+              This account does not have platform administrative privileges. Your regular user session is safe and active. To access this panel, sign in with the authorized administrator email and password.
             </p>
           </div>
 
@@ -573,7 +573,7 @@ export default function AdminPage() {
               className="rounded-full gap-2 shadow-xs"
             >
               <ShieldCheck className="h-4 w-4" />
-              <span>{isSigningInGoogle ? "Connecting to Google..." : "Sign in with Admin Google Account"}</span>
+              <span>{isSigningInGoogle ? "Connecting to Google..." : "Sign in with Admin Email & Password"}</span>
             </Button>
 
             <Button

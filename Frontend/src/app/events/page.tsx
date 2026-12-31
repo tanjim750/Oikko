@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useSession } from "@/lib/auth-client";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Search,
@@ -44,6 +45,8 @@ const EVENTS_PER_PAGE = 9;
 export default function UpcomingEventsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
+  const isOrganizer = (session?.user as { role?: string } | undefined)?.role === "organizer";
 
   const currentSearch = searchParams.get("search") || "";
   const currentType = searchParams.get("type") || "all";
@@ -274,15 +277,17 @@ export default function UpcomingEventsPage() {
           </p>
         </div>
 
-        <Button
-          asChild
-          className="gap-2 shrink-0 self-start md:self-auto rounded-full font-medium h-11 px-6 shadow-xs"
-        >
-          <Link href="/events/create">
-            <PlusCircle className="h-4 w-4" />
-            <span>Organize an Event</span>
-          </Link>
-        </Button>
+        {isOrganizer && (
+          <Button
+            asChild
+            className="gap-2 shrink-0 self-start md:self-auto rounded-full font-medium h-11 px-6 shadow-xs"
+          >
+            <Link href="/events/create">
+              <PlusCircle className="h-4 w-4" />
+              <span>Organize an Event</span>
+            </Link>
+          </Button>
+        )}
       </div>
 
       {/* Floating Glass Filter and Search Bar */}

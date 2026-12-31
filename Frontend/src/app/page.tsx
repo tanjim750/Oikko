@@ -44,6 +44,12 @@ interface StatsSummary {
 
 export default function HomePage() {
   const { data: session } = useSession();
+
+  React.useEffect(() => {
+    if ((session?.user as { role?: string } | undefined)?.role === "organizer") {
+      window.location.replace("/events/manage");
+    }
+  }, [session]);
   const user = session?.user;
 
   const [events, setEvents] = React.useState<EventItem[]>([]);

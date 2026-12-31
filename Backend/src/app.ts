@@ -14,6 +14,7 @@ import subscribersRouter from "./routes/subscribers.routes.js";
 import adminRouter from "./routes/admin.routes.js";
 import organizersRouter from "./routes/organizers.routes.js";
 import uploadRouter from "./routes/upload.routes.js";
+import paymentRouter from "./routes/payment.routes.js";
 import notificationsRouter from "./routes/notifications.routes.js";
 
 const app = express();
@@ -75,6 +76,7 @@ app.use(["/api/v1/upload", "/api/upload"], express.json({ limit: "10mb" }), uplo
 
 // Body parsing with 100kb limit for all other routes
 app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: true }));
 
 // Global IP Blocking Firewall (rejects malicious blocked IPs immediately)
 app.use(ipBlockGuard);
@@ -109,6 +111,7 @@ app.use(["/api/v1/subscribers", "/api/subscribers"], subscribersRouter);
 app.use(["/api/v1/organizers", "/api/organizers"], organizersRouter);
 app.use(["/api/v1/notifications", "/api/notifications"], notificationsRouter);
 app.use(["/api/v1/admin", "/api/admin"], adminRouter);
+app.use(["/api/v1/payment", "/api/payment"], paymentRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

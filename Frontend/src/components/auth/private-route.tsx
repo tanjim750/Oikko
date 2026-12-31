@@ -20,21 +20,23 @@ export function PrivateRoute({ children, fallback }: PrivateRouteProps) {
     return qs ? `${pathname}?${qs}` : pathname;
   }, [pathname, searchParams]);
 
+  const isRegularUser = Boolean(session?.user && session.user.email !== "admin@oikko.com");
+
   React.useEffect(() => {
-    if (!isPending && !session?.user) {
+    if (!isPending && !isRegularUser) {
       const redirectUrl = `/login?redirect=${encodeURIComponent(fullPath)}`;
       router.replace(redirectUrl);
     }
-  }, [isPending, session, fullPath, router]);
+  }, [isPending, isRegularUser, fullPath, router]);
 
   // Loading state: return fallback if provided, otherwise render clean minimal placeholder without jarring icon flash
-  if (isPending && !session?.user) {
+  if (isPending && !isRegularUser) {
     if (fallback) return <>{fallback}</>;
     return null;
   }
 
   // Not authenticated: will be redirected by useEffect; render skeleton to prevent flash
-  if (!session?.user) {
+  if (!isRegularUser) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3 text-muted-foreground">
