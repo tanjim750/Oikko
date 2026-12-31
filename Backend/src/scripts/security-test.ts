@@ -16,7 +16,7 @@ const authUrl = `http://127.0.0.1:${(jwksServer.address() as any).port}`;
 
 process.env.CLIENT_URL = "http://localhost:3000";
 process.env.AUTH_URL = authUrl;
-process.env.MONGODB_DB = "hatey-hat-test";
+process.env.MONGODB_DB = "oikko-test";
 
 const sign = (
   email: string,
@@ -264,7 +264,7 @@ const { getDb, closeDb } = await import("../db/client.js");
 try {
   const testDb = await getDb();
   await testDb.dropDatabase();
-  console.log("Successfully cleaned up test database 'hatey-hat-test'.");
+  console.log("Successfully cleaned up test database 'oikko-test'.");
 } catch (err) {
   console.error("Test database cleanup note:", err);
 }

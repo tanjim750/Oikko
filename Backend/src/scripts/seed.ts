@@ -9,7 +9,7 @@ import { getDb, closeDb } from "../db/client.js";
 import type { EventDoc } from "../types/models.js";
 import type { EventType } from "../validators/event.validator.js";
 
-const SEED_CREATOR = { email: "volunteers@hateyhat.org", name: "Hatey Hat Volunteer Desk" };
+const SEED_CREATOR = { email: "volunteers@Oikko.org", name: "Oikko Volunteer Desk" };
 
 const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 

@@ -6,7 +6,7 @@ import { checkAndCreateEventReminders } from "./services/notificationService.js"
 import { startBackupScheduler, stopBackupScheduler } from "./services/backupScheduler.js";
 
 const server = app.listen(env.port, () => {
-  console.log(`Hatey Hat API listening on http://localhost:${env.port}`);
+  console.log(`Oikko API listening on http://localhost:${env.port}`);
   startBackupScheduler();
 });
 

@@ -58,7 +58,7 @@ export async function performDatabaseBackup(
   error?: string;
 }> {
   const uri = env.mongoUri;
-  const dbName = env.mongoDb || "hatey-hat";
+  const dbName = env.mongoDb || "oikko";
 
   if (!uri) {
     const err = "MONGODB_URI is not configured in server environment.";

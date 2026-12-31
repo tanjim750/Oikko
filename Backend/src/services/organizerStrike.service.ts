@@ -163,7 +163,7 @@ export async function getOrganizerStatus(userEmail: string) {
             eventId: "",
             eventTitle: "Probation Auto-Approved",
             organizerEmail: "System Automation",
-            organizerName: "Hatey Hat Platform",
+            organizerName: "Oikko Platform",
             isRead: false,
             createdAt: now,
           });

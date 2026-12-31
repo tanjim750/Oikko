@@ -84,7 +84,7 @@ app.use(apiLimiter);
 
 // Root Welcome Route
 app.get("/", (_req, res) => {
-  res.json({ success: true, message: "Hatey Hat API is running. Hate hat, ekshathe poth chola." });
+  res.json({ success: true, message: "Oikko API is running. Oikko, ekshathe poth chola." });
 });
 
 // Health check with real database ping

@@ -11,9 +11,9 @@ export { dbCircuitBreaker };
  */
 type MongoCache = { client: MongoClient | null; promise: Promise<MongoClient> | null; indexesReady: boolean };
 
-const globalForMongo = globalThis as unknown as { __hateyHatMongo?: MongoCache };
+const globalForMongo = globalThis as unknown as { __OikkoMongo?: MongoCache };
 const cache: MongoCache =
-  globalForMongo.__hateyHatMongo ?? (globalForMongo.__hateyHatMongo = { client: null, promise: null, indexesReady: false });
+  globalForMongo.__OikkoMongo ?? (globalForMongo.__OikkoMongo = { client: null, promise: null, indexesReady: false });
 
 async function ensureIndexes(db: Db) {
   if (cache.indexesReady) return;

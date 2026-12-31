@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 const uri = process.env.MONGODB_URI;
-const dbName = process.env.MONGODB_DB || "hatey-hat";
+const dbName = process.env.MONGODB_DB || "oikko";
 
 if (!uri) {
   console.error("❌ MONGODB_URI is not set in environment or .env file.");
@@ -31,7 +31,7 @@ async function runBackup() {
   await fs.mkdir(backupDir, { recursive: true });
 
   console.log(`\n======================================================`);
-  console.log(`🛡️  HATEY HAT DATABASE BACKUP UTILITY`);
+  console.log(`🛡️  Oikko DATABASE BACKUP UTILITY`);
   console.log(`======================================================`);
   console.log(`📦 Target Directory: ${backupDir}`);
   console.log(`🔌 Database: ${dbName}`);
